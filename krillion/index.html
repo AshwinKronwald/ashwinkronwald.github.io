@@ -158,30 +158,26 @@
   </div>
 
 <script>
-    // ---------- config ----------
-    const API_KEY = '';                       // set a Gemini key to use live question generation
+    const API_KEY = '';
     const HAS_API = !!API_KEY && API_KEY !== 'APIKEYHERE';
     const MODEL_ID = 'gemini-3-flash-preview';
     const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_ID}:generateContent?key=${API_KEY}`;
     const ROUNDS = 7, ROUND_MS = 25000, M_PER_POINT = 10, PX_PER_M = 2, MAX_DEPTH = ROUNDS * 100 * M_PER_POINT;
     const START_Y = 488;
-    // rating 0-6 -> points (index = rating; 0 = no score). max 100 per prompt, 700 = trench
+
     const PTS = [0, 10, 15, 30, 60, 85, 100];
     const LABELS = ['FLOATS', 'SHALLOW', 'COMMON', 'UNCOMMON', 'RARE', 'VERY RARE', 'ONE IN A KRILLION'];
 
-    // offline mode: pre-computed vectors made by build_vectors.py (vec/<n>.json + vec/<n>.bin)
-    const FALLBACK_GAMES = 138;               // highest game number that exists in ./vec/
+    const FALLBACK_GAMES = 138;
     const DIM = 384, THRESHOLD = 0.68, CHUNK_ROWS = 16384;
 
     let N_FALLBACK = 0;
     let USE_FALLBACK = false;
-    let QUESTIONS = [], EXAMPLES = [];        // EXAMPLES[i]: prompt text (API mode) or {vecs, scores, n} (offline mode)
+    let QUESTIONS = [], EXAMPLES = [];
 
-    // resolved by the module script below once the embedding model is ready
     window.embedderReady = new Promise((res, rej) => { window.__embedder = { res, rej }; });
-    window.embedderReady.catch(() => {});     // avoid "unhandled rejection" noise; errors are handled where awaited
+    window.embedderReady.catch(() => {});
 
-    // ---------- helpers ----------
     const $ = s => document.querySelector(s);
     const world = $('#world'), depthEl = $('.ds-depth-num'), scoreEl = $('.ds-score-num'), countEl = $('.ds-prompt-count');
     const dots = [...document.querySelectorAll('.ds-dots i')];
@@ -195,7 +191,6 @@
       set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
     };
 
-    // ---------- static scenery ----------
     'KRILLION'.split('').forEach((c, i) => { const s = document.createElement('span'); s.textContent = c; s.style.animationDelay = (i * .18) + 's'; $('#title').append(s); });
     [[111,'L','light begins to fade'],[391,'R','most sunlight stops here'],[655,'R','deepest scuba dive ever — 332m'],[761,'L','sperm whales hunt below here'],
      [1061,'R','emperor penguins dive this deep'],[1311,'L','pressure: 67x the surface'],[1591,'R','siphonophore drift zone'],[2071,'L','THE MIDNIGHT ZONE',1],
@@ -221,7 +216,6 @@
     $('.SiteMenu-module__22gvxa__close').onclick = () => dlg.close();
     dlg.addEventListener('close', () => menuBtn.setAttribute('aria-expanded', 'false'));
 
-    // mascot sway
     const mascot = $('#mascot'), stage = $('.ds-stage');
     (function sway(t) {
       const w = stage.clientWidth, h = stage.clientHeight, s = t / 1000;
@@ -229,7 +223,6 @@
       requestAnimationFrame(sway);
     })(0);
 
-    // sound
     let muted = false, actx;
     $('#mute').onclick = e => { muted = !muted; e.currentTarget.setAttribute('aria-pressed', muted); e.currentTarget.setAttribute('aria-label', muted ? 'turn sound on' : 'turn sound off'); };
     function blip(freq, len = .12) {
@@ -242,15 +235,14 @@
       } catch {}
     }
 
-    // ---------- pre-computed vectors (offline mode) ----------
     const gameCache = new Map();
-    function loadGame(n) {                    // each game is downloaded once
+    function loadGame(n) {
       if (!gameCache.has(n)) gameCache.set(n, (async () => {
         const [meta, buf] = await Promise.all([
           fetch(`./vec/${n}.json`).then(r => { if (!r.ok) throw new Error(`vec/${n}.json: ${r.status}`); return r.json(); }),
           fetch(`./vec/${n}.bin`).then(r => { if (!r.ok) throw new Error(`vec/${n}.bin: ${r.status}`); return r.arrayBuffer(); })
         ]);
-        const vecs = new Int8Array(buf, 0, meta.total * DIM);              // views only, no copies
+        const vecs = new Int8Array(buf, 0, meta.total * DIM);
         const scores = new Uint8Array(buf, meta.total * DIM, meta.total);
         meta.prompts.forEach(p => {
           p.vecs = vecs.subarray(p.offset * DIM, (p.offset + p.n) * DIM);
@@ -261,7 +253,6 @@
       return gameCache.get(n);
     }
 
-    // guessVec: normalised Float32Array(384). Returns the tier score 0-6 (0 = no match).
     async function scoreGuess(guessVec, prompt) {
       const { vecs, scores, n } = prompt;
       let best = -Infinity, bestScore = 0;
@@ -273,19 +264,19 @@
           for (let k = 0; k < DIM; k++) dot += guessVec[k] * vecs[o + k];
           if (dot > best) { best = dot; bestScore = scores[r]; }
         }
-        if (end < n) await new Promise(res => setTimeout(res));            // keep the UI responsive on huge lists
+        if (end < n) await new Promise(res => setTimeout(res));
       }
       return best / 127 >= THRESHOLD ? bestScore : 0;
     }
 
-const AGE_BIAS = 2;   // 0 = uniform; 2 = oldest game is 3x as likely as the newest
+const AGE_BIAS = 2;
 const SEEN_KEY = 'seenGames';
 
 function pickGame() {
   const all = Array.from({ length: FALLBACK_GAMES }, (_, i) => i + 1);
   const seen = store.get(SEEN_KEY) || [];
   let pool = all.filter(n => !seen.includes(n));
-  if (!pool.length) pool = all;   // everything seen: replay from the full set, history is left alone
+  if (!pool.length) pool = all;
   const w = pool.map(n => 1 + AGE_BIAS * (FALLBACK_GAMES - n) / (FALLBACK_GAMES - 1));
   let r = Math.random() * w.reduce((a, b) => a + b, 0);
   return pool.find((n, i) => (r -= w[i]) <= 0) ?? pool.at(-1);
@@ -305,8 +296,6 @@ function markSeen(n) {
 function clearSeenGames() {
   try { localStorage.removeItem(SEEN_KEY); console.log('Seen-games history cleared.'); } catch (e) { console.warn('Could not clear history', e); }
 }
-
-    // ---------- question loading (Gemini if a key is set, otherwise pre-computed games) ----------
     async function loadQuestions() {
       if (HAS_API) {
         try {
@@ -366,13 +355,12 @@ OUTPUT FORMAT (strict)
       const game = await loadGame(N_FALLBACK);
       for (let i = 0; i < ROUNDS; i++) {
         QUESTIONS[i] = game.prompts[i].q;
-        EXAMPLES[i] = game.prompts[i];                                     // {vecs, scores, n}
+        EXAMPLES[i] = game.prompts[i];
       }
       markSeen(N_FALLBACK);
     }
     const questionsReady = loadQuestions();
 
-    // ---------- scoring: returns 0-6, or -1 if not a viable answer; throws if scoring fails ----------
     async function rate(i, answer) {
       if (!/[a-z0-9]/i.test(answer)) return -1;
 
@@ -393,13 +381,11 @@ OUTPUT FORMAT (strict)
         return +(raw.match(/[0-6]/)?.[0] ?? 0);
       }
 
-      // offline: embed ONLY the guess, then scan the pre-computed int8 vectors
       await window.embedderReady;
       const guessVec = await window.getVector(answer);
       return await scoreGuess(guessVec, EXAMPLES[i]);
     }
 
-    // ---------- UI state ----------
     let depth = 0, score = 0;
     function tween(from, to, ms, fn) {
       const t0 = performance.now();
@@ -409,10 +395,10 @@ OUTPUT FORMAT (strict)
       const fromScore = score, fromDepth = depth;
       score = toScore; depth = Math.min(MAX_DEPTH, score * M_PER_POINT);
       const t = Math.min(1, depth / MAX_DEPTH);
-      const dark = 1 - Math.exp(-4 * t);                       // 0 at the surface, ~0.33 at 700 m, ~0.7 at 2100 m
+      const dark = 1 - Math.exp(-4 * t);
       world.style.transform = `translate3d(0, ${START_Y - depth * PX_PER_M}px, 0)`;
       world.style.filter = `saturate(${(1 - t * 0.7).toFixed(2)}) brightness(${(1 - t * 0.35).toFixed(2)})`;
-      $('#dark').style.opacity = (dark * 0.9).toFixed(2);       // 0.9 = max darkness, raise it for a blacker trench
+      $('#dark').style.opacity = (dark * 0.9).toFixed(2);
       tween(fromScore, score, 1800, v => scoreEl.textContent = Math.round(v).toLocaleString());
       tween(fromDepth, depth, 2200, v => depthEl.textContent = Math.round(v).toLocaleString() + 'm');
     }
@@ -422,7 +408,6 @@ OUTPUT FORMAT (strict)
     }
     function zone(m) { return m < 1035 ? 'THE TWILIGHT ZONE' : m < 3000 ? 'THE MIDNIGHT ZONE' : m < 6000 ? 'THE ABYSSAL ZONE' : m < MAX_DEPTH ? 'THE HADAL ZONE' : 'THE TRENCH FLOOR'; }
 
-    // ---------- one round: resolves with {ans, r} on a valid answer, or {'' , 0} on timeout ----------
     function ask(i) {
       return new Promise(resolve => {
         const bar = $('#timerBar'), num = $('#timerNum'), timer = $('#timer'), t0 = performance.now();
@@ -449,7 +434,7 @@ OUTPUT FORMAT (strict)
           blip(140, .18);
           resultDiv.innerHTML = `<span style="color:#ef4444;font-weight:bold;">${msg}</span>`;
           input.classList.remove('input-invalid');
-          void input.offsetWidth;                                          // reflow so the shake replays each time
+          void input.offsetWidth;
           input.classList.add('input-invalid');
           input.disabled = submitBtn.disabled = false;
           input.focus({ preventScroll: true });
@@ -476,7 +461,7 @@ OUTPUT FORMAT (strict)
           }
           checking = false;
 
-          if (done) return;                                                // time expired while rate() was running
+          if (done) return;
 
           if (r <= 0) rejectGuess('invalid answer — try again!');
           else finish(ans, r);
@@ -502,13 +487,12 @@ OUTPUT FORMAT (strict)
       });
     }
 
-    // ---------- game ----------
     $('#beginBtn').onclick = async () => {
       const btn = $('#beginBtn');
       btn.disabled = true; btn.textContent = 'PREPARING DIVE…';
       try {
         await questionsReady;
-        if (USE_FALLBACK) await window.embedderReady;                      // model must be loaded before the first guess
+        if (USE_FALLBACK) await window.embedderReady;
       } catch (err) {
         console.error(err);
         btn.disabled = false; btn.textContent = '▼ BEGIN DESCENT ▼';
@@ -561,12 +545,10 @@ OUTPUT FORMAT (strict)
     }
   </script>
   <script type="module">
-    // Loads the embedding model. Only used to embed the player's single guess.
     try {
       const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
       const embedder = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', { dtype: 'q8' });
 
-      // returns a normalised Float32Array(384)
       window.getVector = async text => {
         const out = await embedder(text.toLowerCase().trim(), { pooling: 'mean', normalize: true });
         return out.data;
