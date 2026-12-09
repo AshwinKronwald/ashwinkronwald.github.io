@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Krillion · the daily dive</title>
-  <meta name="description" content="Seven prompts a day, same for everyone. Rare answers sink you deeper. Obvious ones barely count. One in a krillion.">
+  <meta name="description"
+    content="Seven prompts a day, same for everyone. Rare answers sink you deeper. Obvious ones barely count. One in a krillion.">
   <link rel="icon" href="https://krillion.io/icon.png" sizes="256x256" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,296 +17,519 @@
   <link rel="stylesheet" href="krill4.css">
   <meta property="og:image" content="https://krillion.io/og.png">
   <style>
-    :root { --font-mono-ui: 'VT323', ui-monospace, monospace; --font-display: 'VT323', ui-monospace, monospace; }
-    html, body { margin: 0; height: 100%; background: #050a14; font-family: 'VT323', ui-monospace, monospace; }
-    .ds-world { transition: transform 2.2s cubic-bezier(.45, .05, .25, 1), filter 2.2s; }
-    .kg-dark { background: linear-gradient(#031a3a, #000 80%); }
-    .kg-panel { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(560px, 100%); box-sizing: border-box;
-      padding: 18px 18px 26px; z-index: 60; color: #d9f6ff; text-align: center; background: linear-gradient(transparent, rgba(5,10,20,.88) 30%); }
-    .kg-panel[hidden], .kg-end[hidden] { display: none; }
-    .kg-q { font-size: 34px; line-height: 1.05; margin: 0 0 10px; text-shadow: 0 2px 0 #000; }
-    .kg-timer { position: relative; height: 14px; border: 2px solid #7fe9ff; margin-bottom: 12px; }
-    .kg-timer i { display: block; height: 100%; width: 100%; background: #7fe9ff; transition: background .3s; }
-    .kg-timer.hot i { background: #ff5d8f; }
-    .kg-timer span { position: absolute; right: 0; top: -22px; font-size: 20px; }
-    .kg-row { display: flex; gap: 8px; }
-    .kg-row input { flex: 1; min-width: 0; font: inherit; font-size: 28px; padding: 6px 10px; background: #050a14; color: #fff; border: 2px solid #7fe9ff; border-radius: 0; outline: none; }
-    .kg-row input:focus-visible { box-shadow: 0 0 0 3px #ff5d8f; }
-    .kg-btn, .ds-begin-btn { font: inherit; font-size: 28px; padding: 6px 18px; color: #050a14; background: #7fe9ff; border: 0; cursor: pointer; letter-spacing: 1px; }
-    .kg-btn:hover, .ds-begin-btn:hover { background: #fff; }
-    .kg-btn:disabled { opacity: .5; cursor: default; }
-    .kg-msg { min-height: 30px; margin-top: 10px; font-size: 28px; }
-    .kg-msg b { color: #ffd166; font-weight: normal; }
-    .kg-status { font-size: 18px; opacity: .6; min-height: 18px; }
-    .kg-end { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; background: rgba(2,5,10,.82); color: #d9f6ff; font-family: inherit; overflow: auto; }
-    .kg-end-in { width: min(520px, 94%); padding: 22px; text-align: center; border: 2px solid #7fe9ff; background: #050a14; margin: 16px; }
-    .kg-end h2 { font-size: 44px; font-weight: normal; margin: 0; }
-    .kg-big { font-size: 64px; line-height: 1; color: #ffd166; }
-    .kg-end ol { text-align: left; list-style: none; padding: 0; margin: 14px 0; font-size: 22px; }
-    .kg-end li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed #1d4a5c; padding: 3px 0; }
-    .kg-end li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .kg-end li em { font-style: normal; color: #ffd166; white-space: nowrap; }
-    .ds-begin-btn { display: block; margin: 12px auto 0; }
-    @media (prefers-reduced-motion: reduce) { .ds-world, .kg-dark { transition-duration: .01s; } }
-    @keyframes krillion-shake {
-  0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-8px); }
-  40%, 80% { transform: translateX(8px); }
-}
-.ds-pan-img {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(520px, 80%);
-  pointer-events: none;
-}
+    :root {
+      --font-mono-ui: 'VT323', ui-monospace, monospace;
+      --font-display: 'VT323', ui-monospace, monospace;
+    }
 
-.input-invalid {
-  border-color: #ef4444 !important;
-  background-color: rgba(239, 68, 68, 0.18) !important;
-  color: #fca5a5 !important;
-  box-shadow: 0 0 12px rgba(239, 68, 68, 0.4) !important;
-  animation: krillion-shake 0.35s ease-in-out;
-}
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #050a14;
+      font-family: 'VT323', ui-monospace, monospace;
+    }
+
+    .ds-world {
+      transition: transform 2.2s cubic-bezier(.45, .05, .25, 1), filter 2.2s;
+    }
+
+    .kg-dark {
+      background: linear-gradient(#031a3a, #000 80%);
+    }
+
+    .kg-panel {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: min(560px, 100%);
+      box-sizing: border-box;
+      padding: 18px 18px 26px;
+      z-index: 60;
+      color: #d9f6ff;
+      text-align: center;
+      background: linear-gradient(transparent, rgba(5, 10, 20, .88) 30%);
+    }
+
+    .kg-panel[hidden],
+    .kg-end[hidden] {
+      display: none;
+    }
+
+    .kg-q {
+      font-size: 34px;
+      line-height: 1.05;
+      margin: 0 0 10px;
+      text-shadow: 0 2px 0 #000;
+    }
+
+    .kg-timer {
+      position: relative;
+      height: 14px;
+      border: 2px solid #7fe9ff;
+      margin-bottom: 12px;
+    }
+
+    .kg-timer i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: #7fe9ff;
+      transition: background .3s;
+    }
+
+    .kg-timer.hot i {
+      background: #ff5d8f;
+    }
+
+    .kg-timer span {
+      position: absolute;
+      right: 0;
+      top: -22px;
+      font-size: 20px;
+    }
+
+    .kg-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .kg-row input {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      font-size: 28px;
+      padding: 6px 10px;
+      background: #050a14;
+      color: #fff;
+      border: 2px solid #7fe9ff;
+      border-radius: 0;
+      outline: none;
+    }
+
+    .kg-row input:focus-visible {
+      box-shadow: 0 0 0 3px #ff5d8f;
+    }
+
+    .kg-btn,
+    .ds-begin-btn {
+      font: inherit;
+      font-size: 28px;
+      padding: 6px 18px;
+      color: #050a14;
+      background: #7fe9ff;
+      border: 0;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    .kg-btn:hover,
+    .ds-begin-btn:hover {
+      background: #fff;
+    }
+
+    .kg-btn:disabled {
+      opacity: .5;
+      cursor: default;
+    }
+
+    .kg-msg {
+      min-height: 30px;
+      margin-top: 10px;
+      font-size: 28px;
+    }
+
+    .kg-msg b {
+      color: #ffd166;
+      font-weight: normal;
+    }
+
+    .kg-status {
+      font-size: 18px;
+      opacity: .6;
+      min-height: 18px;
+    }
+
+    .kg-end {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 5, 10, .82);
+      color: #d9f6ff;
+      font-family: inherit;
+      overflow: auto;
+    }
+
+    .kg-end-in {
+      width: min(520px, 94%);
+      padding: 22px;
+      text-align: center;
+      border: 2px solid #7fe9ff;
+      background: #050a14;
+      margin: 16px;
+    }
+
+    .kg-end h2 {
+      font-size: 44px;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    .kg-big {
+      font-size: 64px;
+      line-height: 1;
+      color: #ffd166;
+    }
+
+    .kg-end ol {
+      text-align: left;
+      list-style: none;
+      padding: 0;
+      margin: 14px 0;
+      font-size: 22px;
+    }
+
+    .kg-end li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed #1d4a5c;
+      padding: 3px 0;
+    }
+
+    .kg-end li span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .kg-end li em {
+      font-style: normal;
+      color: #ffd166;
+      white-space: nowrap;
+    }
+
+    .ds-begin-btn {
+      display: block;
+      margin: 12px auto 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .ds-world,
+      .kg-dark {
+        transition-duration: .01s;
+      }
+    }
+
+    @keyframes krillion-shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20%,
+      60% {
+        transform: translateX(-8px);
+      }
+
+      40%,
+      80% {
+        transform: translateX(8px);
+      }
+    }
+
+    .ds-pan-img {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(520px, 80%);
+      pointer-events: none;
+    }
+
+    .input-invalid {
+      border-color: #ef4444 !important;
+      background-color: rgba(239, 68, 68, 0.18) !important;
+      color: #fca5a5 !important;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.4) !important;
+      animation: krillion-shake 0.35s ease-in-out;
+    }
   </style>
 </head>
+
 <body>
-  <button type="button" class="SiteMenu-module__22gvxa__trigger" data-diving="false" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 3h16v3H2zm0 6h16v3H2zm0 6h16v3H2z"></path></svg></button>
+  <button type="button" class="SiteMenu-module__22gvxa__trigger" data-diving="false" aria-label="Open menu"
+    aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="currentColor"
+      shape-rendering="crispEdges" aria-hidden="true">
+      <path d="M2 3h16v3H2zm0 6h16v3H2zm0 6h16v3H2z"></path>
+    </svg></button>
   <dialog id="site-menu" class="SiteMenu-module__22gvxa__dialog" aria-labelledby="site-menu-title">
     <div class="SiteMenu-module__22gvxa__panel">
       <header class="SiteMenu-module__22gvxa__header">
-        <div><p class="SiteMenu-module__22gvxa__eyebrow">KRILLION</p><h2 id="site-menu-title">Menu</h2></div>
+        <div>
+          <p class="SiteMenu-module__22gvxa__eyebrow">KRILLION</p>
+          <h2 id="site-menu-title">Menu</h2>
+        </div>
         <button class="SiteMenu-module__22gvxa__close" type="button" aria-label="Close menu">×</button>
       </header>
       <p class="fathom SiteMenu-module__22gvxa__rule"><span>Dive in</span></p>
       <nav aria-label="Main navigation" class="SiteMenu-module__22gvxa__nav" id="menuNav"></nav>
-      <a class="MerchLink-module__1I0bdG__link SiteMenu-module__22gvxa__merch" href="https://shop.krillion.io/" target="_blank" rel="noopener"><span class="MerchLink-module__1I0bdG__copy"><span class="MerchLink-module__1I0bdG__label">Merch</span><span class="MerchLink-module__1I0bdG__detail">Tees, sweats &amp; caps</span></span><span class="MerchLink-module__1I0bdG__arrow" aria-hidden="true">↗</span></a>
-      <a class="ChainleLink-module__Eh-k6G__link SiteMenu-module__22gvxa__chainle" href="https://chainle.io/" target="_blank" rel="noopener"><span class="ChainleLink-module__Eh-k6G__copy"><span class="ChainleLink-module__Eh-k6G__label">Try Chainle</span><span class="ChainleLink-module__Eh-k6G__detail">Fun word association game made by my little brother</span></span><span class="ChainleLink-module__Eh-k6G__arrow" aria-hidden="true">↗</span></a>
+      <a class="MerchLink-module__1I0bdG__link SiteMenu-module__22gvxa__merch" href="https://shop.krillion.io/"
+        target="_blank" rel="noopener"><span class="MerchLink-module__1I0bdG__copy"><span
+            class="MerchLink-module__1I0bdG__label">Merch</span><span class="MerchLink-module__1I0bdG__detail">Tees,
+            sweats &amp; caps</span></span><span class="MerchLink-module__1I0bdG__arrow" aria-hidden="true">↗</span></a>
+      <a class="ChainleLink-module__Eh-k6G__link SiteMenu-module__22gvxa__chainle" href="https://chainle.io/"
+        target="_blank" rel="noopener"><span class="ChainleLink-module__Eh-k6G__copy"><span
+            class="ChainleLink-module__Eh-k6G__label">Try Chainle</span><span
+            class="ChainleLink-module__Eh-k6G__detail">Fun word association game made by my little
+            brother</span></span><span class="ChainleLink-module__Eh-k6G__arrow" aria-hidden="true">↗</span></a>
       <footer class="SiteMenu-module__22gvxa__footer">one in a krillion.</footer>
     </div>
   </dialog>
 
-  <div class="ds-root" data-phase="intro" data-world="ocean"><div style="position: absolute; inset: 0; --ds-urgency: 0;" id="scene">
-    <img src="https://krillion.io/gen/optimized/v1/bg-sky.webp" alt="" style="width: 100%;">
-    <img src="https://krillion.io/water-bg.webp" alt="" style="position: relative; bottom: 0; width: 100%;">
-    <div class="ds-stage">
-      <canvas class="ds-sea" width="716" height="889" style="width: 100%; height: 100%; left: 0; top: 0;"></canvas>
-      <div class="ds-world" id="world" style="transform: translate3d(0, 488px, 0);">
-        <div class="ds-surface" style="top: -336px;">
-          <div class="ds-title" id="title"></div>
-          <div class="ds-tagline">THE DAILY DIVE</div>
-          <div class="ds-subline">7 prompts · 25 seconds each · rarer answers sink deeper</div>
+  <div class="ds-root" data-phase="intro" data-world="ocean">
+    <div style="position: absolute; inset: 0; --ds-urgency: 0;" id="scene">
+      <img src="https://krillion.io/gen/optimized/v1/bg-sky.webp" alt="" style="width: 100%;">
+      <img src="https://krillion.io/water-bg.webp" alt="" style="position: relative; bottom: 0; width: 100%;">
+      <div class="ds-stage">
+        <canvas class="ds-sea" width="716" height="889" style="width: 100%; height: 100%; left: 0; top: 0;"></canvas>
+        <div class="ds-world" id="world" style="transform: translate3d(0, 488px, 0);">
+          <div class="ds-surface" style="top: -336px;">
+            <div class="ds-title" id="title"></div>
+            <div class="ds-tagline">THE DAILY DIVE</div>
+            <div class="ds-subline">7 prompts · 25 seconds each · rarer answers sink deeper</div>
+          </div>
+          <img class="ds-floor" src="https://krillion.io/water-bg.webp" alt="" style="top: 14020px;">
+          <div id="amb"></div>
         </div>
-        <img class="ds-floor" src="https://krillion.io/water-bg.webp" alt="" style="top: 14020px;">
-        <div id="amb"></div>
+        <canvas class="ds-fore" width="716" height="792" style="width: 100%; height: 100%;"></canvas>
+        <div class="kg-dark" id="dark"></div>
+        <div class="ds-dim"></div>
+        <div class="ds-vignette" style="opacity: 0.25;"></div>
+        <div class="ds-edge"></div>
+        <div class="ds-flash"></div>
+        <div class="ds-hud">
+          <div class="ds-pod ds-px">
+            <div class="label">DEPTH</div>
+            <div class="ds-depth-num">0m</div>
+          </div>
+          <div class="ds-hud-mid">
+            <div class="ds-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ds-prompt-count">SURFACE</div>
+          </div>
+          <div class="ds-pod ds-px ds-score-pod">
+            <div class="label">SCORE</div>
+            <div class="ds-score-num">0</div>
+          </div>
+        </div>
+        <div class="ds-mascot" id="mascot" title="a friend"
+          style="--dsm-color: #ff5d8f; --dsm-glow: rgba(255,93,143,.7); --dsm-shadow: rgba(255,93,143,.45);">
+          <span class="ds-mascot-sprite"><img src="https://krillion.io/tiers/krillion.png" alt="krill"></span>
+          <span class="ds-blub">blub!</span>
+        </div>
+        <div class="ds-crt"></div>
+        <button class="ds-mute" id="mute" type="button" aria-label="turn sound off" aria-pressed="false"><svg
+            viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+            <path d="M2 6h3l4-4v12l-4-4H2z"></path>
+            <rect x="11" y="6" width="2" height="4"></rect>
+            <rect x="15" y="3" width="2" height="10"></rect>
+          </svg></button>
       </div>
-      <canvas class="ds-fore" width="716" height="792" style="width: 100%; height: 100%;"></canvas>
-      <div class="kg-dark" id="dark"></div>
-      <div class="ds-dim"></div>
-      <div class="ds-vignette" style="opacity: 0.25;"></div>
-      <div class="ds-edge"></div>
-      <div class="ds-flash"></div>
-      <div class="ds-hud">
-        <div class="ds-pod ds-px"><div class="label">DEPTH</div><div class="ds-depth-num">0m</div></div>
-        <div class="ds-hud-mid"><div class="ds-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ds-prompt-count">SURFACE</div></div>
-        <div class="ds-pod ds-px ds-score-pod"><div class="label">SCORE</div><div class="ds-score-num">0</div></div>
+    </div>
+
+    <div class="ds-intro" id="intro" style="padding-bottom: 50px;">
+      <div class="ds-intro-inner">
+        <details class="ds-howto">
+          <summary>how to play</summary>
+          <ul>
+            <li>7 prompts a day. same for everyone.</li>
+            <li>25 seconds to name one thing.</li>
+            <li>rare answers score big. obvious ones float.</li>
+            <li>the pick that feels clever? the school thought of it too.</li>
+            <li>every point sinks you 10 metres. 700 is the trench.</li>
+          </ul>
+        </details>
+        <button class="ds-begin-btn" id="beginBtn">▼ BEGIN DESCENT ▼</button>
       </div>
-      <div class="ds-mascot" id="mascot" title="a friend" style="--dsm-color: #ff5d8f; --dsm-glow: rgba(255,93,143,.7); --dsm-shadow: rgba(255,93,143,.45);">
-        <span class="ds-mascot-sprite"><img src="https://krillion.io/tiers/krillion.png" alt="krill"></span>
-        <span class="ds-blub">blub!</span>
+    </div>
+
+    <div class="kg-panel" id="panel" hidden>
+      <p class="kg-q" id="question"></p>
+      <div class="kg-timer" id="timer"><i id="timerBar"></i><span id="timerNum">25</span></div>
+      <div class="kg-row">
+        <input id="userInput" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false"
+          placeholder="type your answer" aria-label="Your answer">
+        <button class="kg-btn" id="submitBtn">DIVE</button>
       </div>
-      <div class="ds-crt"></div>
-      <button class="ds-mute" id="mute" type="button" aria-label="turn sound off" aria-pressed="false"><svg viewBox="0 0 20 16" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M2 6h3l4-4v12l-4-4H2z"></path><rect x="11" y="6" width="2" height="4"></rect><rect x="15" y="3" width="2" height="10"></rect></svg></button>
+      <div class="kg-msg" id="result" aria-live="polite"></div>
+      <div class="kg-status" id="status"></div>
     </div>
-  </div>
 
-  <div class="ds-intro" id="intro" style="padding-bottom: 50px;">
-    <div class="ds-intro-inner">
-      <details class="ds-howto">
-        <summary>how to play</summary>
-        <ul>
-          <li>7 prompts a day. same for everyone.</li>
-          <li>25 seconds to name one thing.</li>
-          <li>rare answers score big. obvious ones float.</li>
-          <li>the pick that feels clever? the school thought of it too.</li>
-          <li>every point sinks you 10 metres. 700 is the trench.</li>
-        </ul>
-      </details>
-      <button class="ds-begin-btn" id="beginBtn">▼ BEGIN DESCENT ▼</button>
+    <div class="kg-end" id="end" hidden>
+      <div class="kg-end-in">
+        <h2>DIVE COMPLETE</h2>
+        <div class="kg-big" id="endDepth">0m</div>
+        <div id="endZone"></div>
+        <div id="endScore"></div>
+        <ol id="endList"></ol>
+        <button class="kg-btn" id="shareBtn">COPY RESULT</button>
+        <p class="kg-status" id="endNote">reload the website to play again.</p>
+      </div>
     </div>
-  </div>
 
-  <div class="kg-panel" id="panel" hidden>
-    <p class="kg-q" id="question"></p>
-    <div class="kg-timer" id="timer"><i id="timerBar"></i><span id="timerNum">25</span></div>
-    <div class="kg-row">
-      <input id="userInput" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type your answer" aria-label="Your answer">
-      <button class="kg-btn" id="submitBtn">DIVE</button>
-    </div>
-    <div class="kg-msg" id="result" aria-live="polite"></div>
-    <div class="kg-status" id="status"></div>
-  </div>
+    <script>
+      const API_KEY = '';
+      const HAS_API = !!API_KEY && API_KEY !== 'APIKEYHERE';
+      const MODEL_ID = 'gemini-3-flash-preview';
+      const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_ID}:generateContent?key=${API_KEY}`;
+      const ROUNDS = 7, ROUND_MS = 25000, M_PER_POINT = 10, PX_PER_M = 2, MAX_DEPTH = ROUNDS * 100 * M_PER_POINT;
+      const START_Y = 488;
 
-  <div class="kg-end" id="end" hidden>
-    <div class="kg-end-in">
-      <h2>DIVE COMPLETE</h2>
-      <div class="kg-big" id="endDepth">0m</div>
-      <div id="endZone"></div>
-      <div id="endScore"></div>
-      <ol id="endList"></ol>
-      <button class="kg-btn" id="shareBtn">COPY RESULT</button>
-      <p class="kg-status" id="endNote">reload the website to play again.</p>
-    </div>
-  </div>
+      const PTS = [0, 10, 15, 30, 60, 85, 100];
+      const LABELS = ['FLOATS', 'SHALLOW', 'COMMON', 'UNCOMMON', 'RARE', 'VERY RARE', 'ONE IN A KRILLION'];
 
-<script>
-    const API_KEY = '';
-    const HAS_API = !!API_KEY && API_KEY !== 'APIKEYHERE';
-    const MODEL_ID = 'gemini-3-flash-preview';
-    const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_ID}:generateContent?key=${API_KEY}`;
-    const ROUNDS = 7, ROUND_MS = 25000, M_PER_POINT = 10, PX_PER_M = 2, MAX_DEPTH = ROUNDS * 100 * M_PER_POINT;
-    const START_Y = 488;
+      const FALLBACK_GAMES = 138;
+      const DIM = 384, THRESHOLD = 0.68, CHUNK_ROWS = 16384;
 
-    const PTS = [0, 10, 15, 30, 60, 85, 100];
-    const LABELS = ['FLOATS', 'SHALLOW', 'COMMON', 'UNCOMMON', 'RARE', 'VERY RARE', 'ONE IN A KRILLION'];
+      let N_FALLBACK = 0;
+      let USE_FALLBACK = false;
+      let QUESTIONS = [], EXAMPLES = [];
 
-    const FALLBACK_GAMES = 138;
-    const DIM = 384, THRESHOLD = 0.68, CHUNK_ROWS = 16384;
+      window.embedderReady = new Promise((res, rej) => {window.__embedder = {res, rej};});
+      window.embedderReady.catch(() => { });
 
-    let N_FALLBACK = 0;
-    let USE_FALLBACK = false;
-    let QUESTIONS = [], EXAMPLES = [];
+      const $ = s => document.querySelector(s);
+      const world = $('#world'), depthEl = $('.ds-depth-num'), scoreEl = $('.ds-score-num'), countEl = $('.ds-prompt-count');
+      const dots = [...document.querySelectorAll('.ds-dots i')];
+      const root = $('.ds-root'), input = $('#userInput'), submitBtn = $('#submitBtn'), resultDiv = $('#result'), statusEl = $('#status');
+      const params = new URLSearchParams(location.search);
+      const practice = params.has('practice');
+      const d = new Date(), today = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      const store = {
+        get(k) {try {return JSON.parse(localStorage.getItem(k));} catch {return null;} },
+        set(k, v) {try {localStorage.setItem(k, JSON.stringify(v));} catch { } }
+      };
 
-    window.embedderReady = new Promise((res, rej) => { window.__embedder = { res, rej }; });
-    window.embedderReady.catch(() => {});
+      'KRILLION'.split('').forEach((c, i) => {const s = document.createElement('span'); s.textContent = c; s.style.animationDelay = (i * .18) + 's'; $('#title').append(s);});
+      [[111, 'L', 'light begins to fade'], [391, 'R', 'most sunlight stops here'], [655, 'R', 'deepest scuba dive ever — 332m'], [761, 'L', 'sperm whales hunt below here'],
+      [1061, 'R', 'emperor penguins dive this deep'], [1311, 'L', 'pressure: 67x the surface'], [1591, 'R', 'siphonophore drift zone'], [2071, 'L', 'THE MIDNIGHT ZONE', 1],
+      [2471, 'R', 'anglerfish territory'], [3091, 'L', 'sperm whales duel giant squid here'], [3691, 'R', 'giant squid territory'], [4291, 'L', 'colossal squid eyes: football-sized'],
+      [4991, 'R', 'the water is 2°C and utterly black'], [5991, 'L', 'THE ABYSSAL ZONE', 1], [7591, 'R', 'the Titanic rests here — 3,800m'], [8791, 'L', 'cusk eels patrol the plain'],
+      [9791, 'R', 'the abyssal plain stretches out'], [10991, 'L', 'deeper than most submarines survive'], [11991, 'R', 'THE HADAL ZONE', 1], [12991, 'L', 'named for Hades. fitting.'],
+      [13991, 'R', 'the trench floor — a perfect dive ends here', 1]
+      ].forEach(([top, side, text, major]) => {
+        const el = document.createElement('div');
+        el.className = `ds-amb ${side}${major ? ' major' : ''}`; el.style.top = top + 'px';
+        el.innerHTML = side === 'L' ? `<span class="dash">──</span> ${text}` : `${text} <span class="dash">──</span>`;
+        $('#amb').append(el);
+      });
+      [['/', 'Daily dive', '⌄'], ['https://krillion.io/unlimited/classic', 'Unlimited', '∞'], ['https://krillion.io/party', 'Puffer Party', '🐡'],
+      ['https://krillion.io/archive', 'Archive', '⟲'], ['https://krillion.io/packs', 'Themed packs', '▦'], ['https://krillion.io/account', 'My Krillion', '☺'],
+      ['https://krillion.io/friends', 'Friends', '▞'], ['https://krillion.io/faq', 'FAQ', '?']].forEach(([href, label, icon], i) => {
+        const a = document.createElement('a'); a.href = href; if (!i) a.setAttribute('aria-current', 'page');
+        a.innerHTML = `<span class="SiteMenu-module__22gvxa__icon SiteMenu-module__22gvxa__symbol" aria-hidden="true">${icon}</span><span>${label}</span>`;
+        $('#menuNav').append(a);
+      });
+      const dlg = $('#site-menu'), menuBtn = $('.SiteMenu-module__22gvxa__trigger');
+      menuBtn.onclick = () => {dlg.showModal(); menuBtn.setAttribute('aria-expanded', 'true');};
+      $('.SiteMenu-module__22gvxa__close').onclick = () => dlg.close();
+      dlg.addEventListener('close', () => menuBtn.setAttribute('aria-expanded', 'false'));
 
-    const $ = s => document.querySelector(s);
-    const world = $('#world'), depthEl = $('.ds-depth-num'), scoreEl = $('.ds-score-num'), countEl = $('.ds-prompt-count');
-    const dots = [...document.querySelectorAll('.ds-dots i')];
-    const root = $('.ds-root'), input = $('#userInput'), submitBtn = $('#submitBtn'), resultDiv = $('#result'), statusEl = $('#status');
-    const params = new URLSearchParams(location.search);
-    const practice = params.has('practice');
-    const d = new Date(), today = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-    const sleep = ms => new Promise(r => setTimeout(r, ms));
-    const store = {
-      get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
-      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-    };
+      const mascot = $('#mascot'), stage = $('.ds-stage');
+      (function sway(t) {
+        const w = stage.clientWidth, h = stage.clientHeight, s = t / 1000;
+        mascot.style.transform = `translate3d(${w * .66 + Math.sin(s) * 16}px, ${h * .6 + Math.cos(s * .7) * 10}px, 0) rotate(${Math.sin(s * .8) * 4}deg)`;
+        requestAnimationFrame(sway);
+      })(0);
 
-    'KRILLION'.split('').forEach((c, i) => { const s = document.createElement('span'); s.textContent = c; s.style.animationDelay = (i * .18) + 's'; $('#title').append(s); });
-    [[111,'L','light begins to fade'],[391,'R','most sunlight stops here'],[655,'R','deepest scuba dive ever — 332m'],[761,'L','sperm whales hunt below here'],
-     [1061,'R','emperor penguins dive this deep'],[1311,'L','pressure: 67x the surface'],[1591,'R','siphonophore drift zone'],[2071,'L','THE MIDNIGHT ZONE',1],
-     [2471,'R','anglerfish territory'],[3091,'L','sperm whales duel giant squid here'],[3691,'R','giant squid territory'],[4291,'L','colossal squid eyes: football-sized'],
-     [4991,'R','the water is 2°C and utterly black'],[5991,'L','THE ABYSSAL ZONE',1],[7591,'R','the Titanic rests here — 3,800m'],[8791,'L','cusk eels patrol the plain'],
-     [9791,'R','the abyssal plain stretches out'],[10991,'L','deeper than most submarines survive'],[11991,'R','THE HADAL ZONE',1],[12991,'L','named for Hades. fitting.'],
-     [13991,'R','the trench floor — a perfect dive ends here',1]
-    ].forEach(([top, side, text, major]) => {
-      const el = document.createElement('div');
-      el.className = `ds-amb ${side}${major ? ' major' : ''}`; el.style.top = top + 'px';
-      el.innerHTML = side === 'L' ? `<span class="dash">──</span> ${text}` : `${text} <span class="dash">──</span>`;
-      $('#amb').append(el);
-    });
-    [['/', 'Daily dive', '⌄'], ['https://krillion.io/unlimited/classic', 'Unlimited', '∞'], ['https://krillion.io/party', 'Puffer Party', '🐡'],
-     ['https://krillion.io/archive', 'Archive', '⟲'], ['https://krillion.io/packs', 'Themed packs', '▦'], ['https://krillion.io/account', 'My Krillion', '☺'],
-     ['https://krillion.io/friends', 'Friends', '▞'], ['https://krillion.io/faq', 'FAQ', '?']].forEach(([href, label, icon], i) => {
-      const a = document.createElement('a'); a.href = href; if (!i) a.setAttribute('aria-current', 'page');
-      a.innerHTML = `<span class="SiteMenu-module__22gvxa__icon SiteMenu-module__22gvxa__symbol" aria-hidden="true">${icon}</span><span>${label}</span>`;
-      $('#menuNav').append(a);
-    });
-    const dlg = $('#site-menu'), menuBtn = $('.SiteMenu-module__22gvxa__trigger');
-    menuBtn.onclick = () => { dlg.showModal(); menuBtn.setAttribute('aria-expanded', 'true'); };
-    $('.SiteMenu-module__22gvxa__close').onclick = () => dlg.close();
-    dlg.addEventListener('close', () => menuBtn.setAttribute('aria-expanded', 'false'));
-
-    const mascot = $('#mascot'), stage = $('.ds-stage');
-    (function sway(t) {
-      const w = stage.clientWidth, h = stage.clientHeight, s = t / 1000;
-      mascot.style.transform = `translate3d(${w * .66 + Math.sin(s) * 16}px, ${h * .6 + Math.cos(s * .7) * 10}px, 0) rotate(${Math.sin(s * .8) * 4}deg)`;
-      requestAnimationFrame(sway);
-    })(0);
-
-    let muted = false, actx;
-    $('#mute').onclick = e => { muted = !muted; e.currentTarget.setAttribute('aria-pressed', muted); e.currentTarget.setAttribute('aria-label', muted ? 'turn sound on' : 'turn sound off'); };
-    function blip(freq, len = .12) {
-      if (muted) return;
-      try {
-        actx = actx || new AudioContext();
-        const o = actx.createOscillator(), g = actx.createGain();
-        o.type = 'square'; o.frequency.value = freq; g.gain.value = .04;
-        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + len);
-      } catch {}
-    }
-
-    const gameCache = new Map();
-    function loadGame(n) {
-      if (!gameCache.has(n)) gameCache.set(n, (async () => {
-        const [meta, buf] = await Promise.all([
-          fetch(`./vec/${n}.json`).then(r => { if (!r.ok) throw new Error(`vec/${n}.json: ${r.status}`); return r.json(); }),
-          fetch(`./vec/${n}.bin`).then(r => { if (!r.ok) throw new Error(`vec/${n}.bin: ${r.status}`); return r.arrayBuffer(); })
-        ]);
-        const vecs = new Int8Array(buf, 0, meta.total * DIM);
-        const scores = new Uint8Array(buf, meta.total * DIM, meta.total);
-        meta.prompts.forEach(p => {
-          p.vecs = vecs.subarray(p.offset * DIM, (p.offset + p.n) * DIM);
-          p.scores = scores.subarray(p.offset, p.offset + p.n);
-        });
-        return meta;
-      })());
-      return gameCache.get(n);
-    }
-
-    async function scoreGuess(guessVec, prompt) {
-      const { vecs, scores, n } = prompt;
-      let best = -Infinity, bestScore = 0;
-      for (let start = 0; start < n; start += CHUNK_ROWS) {
-        const end = Math.min(n, start + CHUNK_ROWS);
-        for (let r = start; r < end; r++) {
-          const o = r * DIM;
-          let dot = 0;
-          for (let k = 0; k < DIM; k++) dot += guessVec[k] * vecs[o + k];
-          if (dot > best) { best = dot; bestScore = scores[r]; }
-        }
-        if (end < n) await new Promise(res => setTimeout(res));
-      }
-      return best / 127 >= THRESHOLD ? bestScore : 0;
-    }
-
-const AGE_BIAS = 2;
-const SEEN_KEY = 'seenGames';
-
-function pickGame() {
-  const all = Array.from({ length: FALLBACK_GAMES }, (_, i) => i + 1);
-  const seen = store.get(SEEN_KEY) || [];
-  let pool = all.filter(n => !seen.includes(n));
-  if (!pool.length) pool = all;
-  const w = pool.map(n => 1 + AGE_BIAS * (FALLBACK_GAMES - n) / (FALLBACK_GAMES - 1));
-  let r = Math.random() * w.reduce((a, b) => a + b, 0);
-  return pool.find((n, i) => (r -= w[i]) <= 0) ?? pool.at(-1);
-}
-
-function markSeen(n) {
-  const seen = [...new Set([...(store.get(SEEN_KEY) || []), n])];
-  store.set(SEEN_KEY, seen);
-  console.log('seenGames now:', seen);
-  if (seen.length >= FALLBACK_GAMES) {
-    console.warn(`You've cycled through all ${FALLBACK_GAMES} games. Run clearSeenGames() to reset your history.`);
-    alert("You have played through all the games available in the database. You may see duplicate games the next time you reload this page.");
-    clearSeenGames()
-  }
-}
-
-function clearSeenGames() {
-  try { localStorage.removeItem(SEEN_KEY); console.log('Seen-games history cleared.'); } catch (e) { console.warn('Could not clear history', e); }
-}
-    async function loadQuestions() {
-      if (HAS_API) {
+      let muted = false, actx;
+      $('#mute').onclick = e => {muted = !muted; e.currentTarget.setAttribute('aria-pressed', muted); e.currentTarget.setAttribute('aria-label', muted ? 'turn sound on' : 'turn sound off');};
+      function blip(freq, len = .12) {
+        if (muted) return;
         try {
-          const res = await fetch(ENDPOINT, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: {
-                parts: [{
-                  text: `You write the daily prompts for Krillion, a game where players name one thing in a category and score more points the rarer their answer is. Everyone thinks of the obvious answer first, so a good prompt has a very common answer, a middle tier, and a deep long tail of valid but obscure answers.
+          actx = actx || new AudioContext();
+          const o = actx.createOscillator(), g = actx.createGain();
+          o.type = 'square'; o.frequency.value = freq; g.gain.value = .04;
+          o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + len);
+        } catch { }
+      }
+
+      const gameCache = new Map();
+      function loadGame(n) {
+        if (!gameCache.has(n)) gameCache.set(n, (async () => {
+          const [meta, buf] = await Promise.all([
+            fetch(`./vec/${n}.json`).then(r => {if (!r.ok) throw new Error(`vec/${n}.json: ${r.status}`); return r.json();}),
+            fetch(`./vec/${n}.bin`).then(r => {if (!r.ok) throw new Error(`vec/${n}.bin: ${r.status}`); return r.arrayBuffer();})
+          ]);
+          const vecs = new Int8Array(buf, 0, meta.total * DIM);
+          const scores = new Uint8Array(buf, meta.total * DIM, meta.total);
+          meta.prompts.forEach(p => {
+            p.vecs = vecs.subarray(p.offset * DIM, (p.offset + p.n) * DIM);
+            p.scores = scores.subarray(p.offset, p.offset + p.n);
+          });
+          return meta;
+        })());
+        return gameCache.get(n);
+      }
+
+      async function scoreGuess(guessVec, prompt) {
+        const {vecs, scores, n} = prompt;
+        let best = -Infinity, bestScore = 0;
+        for (let start = 0; start < n; start += CHUNK_ROWS) {
+          const end = Math.min(n, start + CHUNK_ROWS);
+          for (let r = start; r < end; r++) {
+            const o = r * DIM;
+            let dot = 0;
+            for (let k = 0; k < DIM; k++) dot += guessVec[k] * vecs[o + k];
+            if (dot > best) {best = dot; bestScore = scores[r];}
+          }
+          if (end < n) await new Promise(res => setTimeout(res));
+        }
+        return best / 127 >= THRESHOLD ? bestScore : 0;
+      }
+
+      const AGE_BIAS = 2;
+      const SEEN_KEY = 'seenGames';
+
+      function pickGame() {
+        const all = Array.from({length: FALLBACK_GAMES}, (_, i) => i + 1);
+        const seen = store.get(SEEN_KEY) || [];
+        let pool = all.filter(n => !seen.includes(n));
+        if (!pool.length) pool = all;
+        const w = pool.map(n => 1 + AGE_BIAS * (FALLBACK_GAMES - n) / (FALLBACK_GAMES - 1));
+        let r = Math.random() * w.reduce((a, b) => a + b, 0);
+        return pool.find((n, i) => (r -= w[i]) <= 0) ?? pool.at(-1);
+      }
+
+      function markSeen(n) {
+        const seen = [...new Set([...(store.get(SEEN_KEY) || []), n])];
+        store.set(SEEN_KEY, seen);
+        console.log('seenGames now:', seen);
+        if (seen.length >= FALLBACK_GAMES) {
+          console.warn(`You've cycled through all ${FALLBACK_GAMES} games. Run clearSeenGames() to reset your history.`);
+          alert("You have played through all the games available in the database. You may see duplicate games the next time you reload this page.");
+          clearSeenGames()
+        }
+      }
+
+      function clearSeenGames() {
+        try {localStorage.removeItem(SEEN_KEY); console.log('Seen-games history cleared.');} catch (e) {console.warn('Could not clear history', e);}
+      }
+      async function loadQuestions() {
+        if (HAS_API) {
+          try {
+            const res = await fetch(ENDPOINT, {
+              method: 'POST', headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({
+                systemInstruction: {
+                  parts: [{
+                    text: `You write the daily prompts for Krillion, a game where players name one thing in a category and score more points the rarer their answer is. Everyone thinks of the obvious answer first, so a good prompt has a very common answer, a middle tier, and a deep long tail of valid but obscure answers.
 
 TASK
 Write 7 prompts. Each prompt is a line starting with "Name a/an ..." (or "Name something ...") followed by a line of exactly 3 sample answers with rarity ratings.
@@ -331,235 +556,236 @@ OUTPUT FORMAT (strict)
 - Each prompt is under 20 words and contains no "=" character.
 - Each answers line is exactly: Answer1=0, Answer2=3, Answer3=6
 - No numbering, bullets, markdown, blank lines, intro or closing text.`
-                }]
-              },
-              contents: [{ role: 'user', parts: [{ text: 'Generate the questions.' }] }],
-              generationConfig: { maxOutputTokens: 450, temperature: 1.0, thinkingConfig: { thinkingLevel: 'MINIMAL' } }
+                  }]
+                },
+                contents: [{role: 'user', parts: [{text: 'Generate the questions.'}]}],
+                generationConfig: {maxOutputTokens: 450, temperature: 1.0, thinkingConfig: {thinkingLevel: 'MINIMAL'}}
+              })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error?.message || 'API request failed');
+            const lines = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').split('\n')
+              .map(l => l.replace(/^\s*(\d+[.)]\s*|[-*•]\s*)/, '').replace(/\*\*/g, '').trim()).filter(Boolean);
+            if (Math.floor(lines.length / 2) >= ROUNDS) {                    // only accept a complete set
+              for (let i = 0; i < ROUNDS; i++) {QUESTIONS[i] = lines[i * 2]; EXAMPLES[i] = lines[i * 2 + 1];}
+              USE_FALLBACK = false;
+              return;
+            }
+            throw new Error('API returned fewer than 7 questions');
+          } catch (err) {console.error('Failed to get questions, using offline games:', err);}
+        }
+
+        USE_FALLBACK = true;
+        N_FALLBACK = pickGame();
+        const game = await loadGame(N_FALLBACK);
+        for (let i = 0; i < ROUNDS; i++) {
+          QUESTIONS[i] = game.prompts[i].q;
+          EXAMPLES[i] = game.prompts[i];
+        }
+        markSeen(N_FALLBACK);
+      }
+      const questionsReady = loadQuestions();
+
+      async function rate(i, answer) {
+        if (!/[a-z0-9]/i.test(answer)) return -1;
+
+        if (!USE_FALLBACK) {
+          const res = await fetch(ENDPOINT, {
+            method: 'POST', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              systemInstruction: {parts: [{text: `Score rarity from 0 to 6. Reply with ONLY a single alphanumeric digit, with 0 being for the most common answers and 6 for the rarest answers. If the user input is not a viable answer for the prompt, return "A". Examples: ${EXAMPLES[i]}`}]},
+              contents: [{role: 'user', parts: [{text: `${QUESTIONS[i]}: ${answer}`}]}],
+              generationConfig: {maxOutputTokens: 8, temperature: 0.0}
             })
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error?.message || 'API request failed');
-          const lines = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').split('\n')
-            .map(l => l.replace(/^\s*(\d+[.)]\s*|[-*•]\s*)/, '').replace(/\*\*/g, '').trim()).filter(Boolean);
-          if (Math.floor(lines.length / 2) >= ROUNDS) {                    // only accept a complete set
-            for (let i = 0; i < ROUNDS; i++) { QUESTIONS[i] = lines[i * 2]; EXAMPLES[i] = lines[i * 2 + 1]; }
-            USE_FALLBACK = false;
-            return;
-          }
-          throw new Error('API returned fewer than 7 questions');
-        } catch (err) { console.error('Failed to get questions, using offline games:', err); }
+          const raw = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? '';
+          statusEl.textContent = `scored by ${MODEL_ID}`;
+          if (raw === 'A') return -1;
+          return +(raw.match(/[0-6]/)?.[0] ?? 0);
+        }
+
+        await window.embedderReady;
+        const guessVec = await window.getVector(answer);
+        return await scoreGuess(guessVec, EXAMPLES[i]);
       }
 
-      USE_FALLBACK = true;
-      N_FALLBACK = pickGame();
-      const game = await loadGame(N_FALLBACK);
-      for (let i = 0; i < ROUNDS; i++) {
-        QUESTIONS[i] = game.prompts[i].q;
-        EXAMPLES[i] = game.prompts[i];
+      let depth = 0, score = 0;
+      function tween(from, to, ms, fn) {
+        const t0 = performance.now();
+        (function step(t) {const p = Math.min(1, (t - t0) / ms); fn(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step);})(t0);
       }
-      markSeen(N_FALLBACK);
-    }
-    const questionsReady = loadQuestions();
-
-    async function rate(i, answer) {
-      if (!/[a-z0-9]/i.test(answer)) return -1;
-
-      if (!USE_FALLBACK) {
-        const res = await fetch(ENDPOINT, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: `Score rarity from 0 to 6. Reply with ONLY a single alphanumeric digit, with 0 being for the most common answers and 6 for the rarest answers. If the user input is not a viable answer for the prompt, return "A". Examples: ${EXAMPLES[i]}` }] },
-            contents: [{ role: 'user', parts: [{ text: `${QUESTIONS[i]}: ${answer}` }] }],
-            generationConfig: { maxOutputTokens: 8, temperature: 0.0 }
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || 'API request failed');
-        const raw = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ?? '';
-        statusEl.textContent = `scored by ${MODEL_ID}`;
-        if (raw === 'A') return -1;
-        return +(raw.match(/[0-6]/)?.[0] ?? 0);
+      function setDepth(toScore) {
+        const fromScore = score, fromDepth = depth;
+        score = toScore; depth = Math.min(MAX_DEPTH, score * M_PER_POINT);
+        const t = Math.min(1, depth / MAX_DEPTH);
+        const dark = 1 - Math.exp(-4 * t);
+        world.style.transform = `translate3d(0, ${START_Y - depth * PX_PER_M}px, 0)`;
+        world.style.filter = `saturate(${(1 - t * 0.7).toFixed(2)}) brightness(${(1 - t * 0.35).toFixed(2)})`;
+        $('#dark').style.opacity = (dark * 0.9).toFixed(2);
+        tween(fromScore, score, 1800, v => scoreEl.textContent = Math.round(v).toLocaleString());
+        tween(fromDepth, depth, 2200, v => depthEl.textContent = Math.round(v).toLocaleString() + 'm');
       }
+      function setProgress(i) {
+        countEl.textContent = `PROMPT ${i + 1}/${ROUNDS}`;
+        dots.forEach((el, k) => el.className = k < i ? 'done on' : k === i ? 'now cur active' : '');
+      }
+      function zone(m) {return m < 1035 ? 'THE TWILIGHT ZONE' : m < 3000 ? 'THE MIDNIGHT ZONE' : m < 6000 ? 'THE ABYSSAL ZONE' : m < MAX_DEPTH ? 'THE HADAL ZONE' : 'THE TRENCH FLOOR';}
 
-      await window.embedderReady;
-      const guessVec = await window.getVector(answer);
-      return await scoreGuess(guessVec, EXAMPLES[i]);
-    }
-
-    let depth = 0, score = 0;
-    function tween(from, to, ms, fn) {
-      const t0 = performance.now();
-      (function step(t) { const p = Math.min(1, (t - t0) / ms); fn(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
-    }
-    function setDepth(toScore) {
-      const fromScore = score, fromDepth = depth;
-      score = toScore; depth = Math.min(MAX_DEPTH, score * M_PER_POINT);
-      const t = Math.min(1, depth / MAX_DEPTH);
-      const dark = 1 - Math.exp(-4 * t);
-      world.style.transform = `translate3d(0, ${START_Y - depth * PX_PER_M}px, 0)`;
-      world.style.filter = `saturate(${(1 - t * 0.7).toFixed(2)}) brightness(${(1 - t * 0.35).toFixed(2)})`;
-      $('#dark').style.opacity = (dark * 0.9).toFixed(2);
-      tween(fromScore, score, 1800, v => scoreEl.textContent = Math.round(v).toLocaleString());
-      tween(fromDepth, depth, 2200, v => depthEl.textContent = Math.round(v).toLocaleString() + 'm');
-    }
-    function setProgress(i) {
-      countEl.textContent = `PROMPT ${i + 1}/${ROUNDS}`;
-      dots.forEach((el, k) => el.className = k < i ? 'done on' : k === i ? 'now cur active' : '');
-    }
-    function zone(m) { return m < 1035 ? 'THE TWILIGHT ZONE' : m < 3000 ? 'THE MIDNIGHT ZONE' : m < 6000 ? 'THE ABYSSAL ZONE' : m < MAX_DEPTH ? 'THE HADAL ZONE' : 'THE TRENCH FLOOR'; }
-
-    function ask(i) {
-      return new Promise(resolve => {
-        const bar = $('#timerBar'), num = $('#timerNum'), timer = $('#timer'), t0 = performance.now();
-        let done = false, checking = false, tm;
-        input.value = '';
-        input.classList.remove('input-invalid');
-        input.disabled = submitBtn.disabled = false;
-        resultDiv.textContent = '';
-        statusEl.textContent = '';
-        $('#question').textContent = QUESTIONS[i];
-
-        const finish = (ans, r) => {
-          if (done) return;
-          done = true;
-          clearInterval(tm);
+      function ask(i) {
+        return new Promise(resolve => {
+          const bar = $('#timerBar'), num = $('#timerNum'), timer = $('#timer'), t0 = performance.now();
+          let done = false, checking = false, tm;
+          input.value = '';
           input.classList.remove('input-invalid');
-          input.disabled = submitBtn.disabled = true;
-          submitBtn.onclick = input.onkeydown = input.oninput = null;
-          document.getElementById('scene').style.setProperty('--ds-urgency', '0');
-          resolve({ ans, r });
-        };
-
-        const rejectGuess = msg => {
-          blip(140, .18);
-          resultDiv.innerHTML = `<span style="color:#ef4444;font-weight:bold;">${msg}</span>`;
-          input.classList.remove('input-invalid');
-          void input.offsetWidth;
-          input.classList.add('input-invalid');
           input.disabled = submitBtn.disabled = false;
-          input.focus({ preventScroll: true });
-          input.select();
-        };
+          resultDiv.textContent = '';
+          statusEl.textContent = '';
+          $('#question').textContent = QUESTIONS[i];
 
-        const trySubmit = async () => {
-          if (done || checking) return;
-          const ans = input.value.trim();
-          if (!ans) { rejectGuess('type an answer first!'); return; }
+          const finish = (ans, r) => {
+            if (done) return;
+            done = true;
+            clearInterval(tm);
+            input.classList.remove('input-invalid');
+            input.disabled = submitBtn.disabled = true;
+            submitBtn.onclick = input.onkeydown = input.oninput = null;
+            document.getElementById('scene').style.setProperty('--ds-urgency', '0');
+            resolve({ans, r});
+          };
 
-          checking = true;
-          input.disabled = submitBtn.disabled = true;
-          resultDiv.textContent = 'checking…';
+          const rejectGuess = msg => {
+            blip(140, .18);
+            resultDiv.innerHTML = `<span style="color:#ef4444;font-weight:bold;">${msg}</span>`;
+            input.classList.remove('input-invalid');
+            void input.offsetWidth;
+            input.classList.add('input-invalid');
+            input.disabled = submitBtn.disabled = false;
+            input.focus({preventScroll: true});
+            input.select();
+          };
 
-          let r;
-          try {
-            r = await rate(i, ans);
-          } catch (err) {
-            console.error('Scoring failed:', err);
+          const trySubmit = async () => {
+            if (done || checking) return;
+            const ans = input.value.trim();
+            if (!ans) {rejectGuess('type an answer first!'); return;}
+
+            checking = true;
+            input.disabled = submitBtn.disabled = true;
+            resultDiv.textContent = 'checking…';
+
+            let r;
+            try {
+              r = await rate(i, ans);
+            } catch (err) {
+              console.error('Scoring failed:', err);
+              checking = false;
+              if (!done) rejectGuess('scoring failed — try again!');
+              return;
+            }
             checking = false;
-            if (!done) rejectGuess('scoring failed — try again!');
-            return;
-          }
-          checking = false;
 
-          if (done) return;
+            if (done) return;
 
-          if (r <= 0) rejectGuess('invalid answer — try again!');
-          else finish(ans, r);
+            if (r <= 0) rejectGuess('invalid answer — try again!');
+            else finish(ans, r);
+          };
+
+          input.oninput = () => {
+            input.classList.remove('input-invalid');
+            if (!checking) resultDiv.textContent = '';
+          };
+          submitBtn.onclick = trySubmit;
+          input.onkeydown = e => {if (e.key === 'Enter') trySubmit();};
+          input.focus({preventScroll: true});
+
+          tm = setInterval(() => {
+            const left = Math.max(0, ROUND_MS - (performance.now() - t0));
+            bar.style.width = (left / ROUND_MS * 100) + '%';
+            num.textContent = Math.ceil(left / 1000);
+            timer.classList.toggle('hot', left < 8000);
+            document.getElementById('scene').style.setProperty('--ds-urgency', Math.max(0, (8000 - left) / 8000).toFixed(3));
+            if (left < 5000 && Math.ceil(left / 1000) !== Math.ceil((left + 100) / 1000)) blip(330, .05);
+            if (left <= 0) finish('', 0);
+          }, 100);
+        });
+      }
+
+      $('#beginBtn').onclick = async () => {
+        const btn = $('#beginBtn');
+        btn.disabled = true; btn.textContent = 'PREPARING DIVE…';
+        try {
+          await questionsReady;
+          if (USE_FALLBACK) await window.embedderReady;
+        } catch (err) {
+          console.error(err);
+          btn.disabled = false; btn.textContent = '▼ BEGIN DESCENT ▼';
+          alert('Could not load the game data. Check your connection and reload.');
+          return;
+        }
+        $('#intro').style.display = 'none';
+        root.dataset.phase = 'dive';
+        $('#panel').hidden = false;
+        blip(220, .2);
+        const log = [];
+        for (let i = 0; i < ROUNDS; i++) {
+          setProgress(i);
+          $('#timerBar').style.width = '100%';
+          const {ans, r} = await ask(i);
+          const pts = r <= 0 ? 0 : PTS[r];
+          log.push({q: QUESTIONS[i], a: ans || '(no answer)', r, pts});
+          resultDiv.innerHTML = r <= 0 ? 'time’s up! <b>+0</b>' : `${LABELS[r]} <b>+${pts}</b>`;
+          blip(r <= 0 ? 140 : 300 + r * 90, .25);
+          setDepth(score + pts);
+          dots[i].className = 'done on' + (r >= 4 ? ' rare' : '');
+          await sleep(2600);
+        }
+        const final = {score, depth, log};
+        $('#panel').hidden = true;
+        showEnd(final);
+      };
+
+      function shareText(f) {
+        const grid = f.log.map(l => l.r <= 0 ? '⬛' : ['🟦', '🟦', '🟩', '🟨', '🟧', '🟥', '🟪'][l.r]).join('');
+        return `Krillion · the daily dive ${today}\n${grid}\n${f.score} pts · ${f.depth.toLocaleString()}m\nhttps://krillion.io`;
+      }
+      function showEnd(f, replay) {
+        $('#end').hidden = false;
+        countEl.textContent = 'DIVE COMPLETE';
+        if (replay) {world.style.transition = 'none'; world.style.transform = `translate3d(0, ${START_Y - f.depth * PX_PER_M}px, 0)`; depthEl.textContent = f.depth.toLocaleString() + 'm'; scoreEl.textContent = f.score.toLocaleString();}
+        $('#endDepth').textContent = f.depth.toLocaleString() + 'm';
+        $('#endZone').textContent = zone(f.depth);
+        $('#endScore').textContent = `${f.score} / ${ROUNDS * 100} points`;
+        $('#endList').innerHTML = '';
+        f.log.forEach((l, idx) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span></span><em>+${l.pts}</em>`;
+          li.firstChild.textContent = `Question ${idx + 1}: ${l.a}`;
+          $('#endList').append(li);
+        });
+        $('#shareBtn').onclick = async e => {
+          try {await navigator.clipboard.writeText(shareText(f)); e.target.textContent = 'COPIED';} catch {prompt('Copy your result:', shareText(f));}
         };
-
-        input.oninput = () => {
-          input.classList.remove('input-invalid');
-          if (!checking) resultDiv.textContent = '';
-        };
-        submitBtn.onclick = trySubmit;
-        input.onkeydown = e => { if (e.key === 'Enter') trySubmit(); };
-        input.focus({ preventScroll: true });
-
-        tm = setInterval(() => {
-          const left = Math.max(0, ROUND_MS - (performance.now() - t0));
-          bar.style.width = (left / ROUND_MS * 100) + '%';
-          num.textContent = Math.ceil(left / 1000);
-          timer.classList.toggle('hot', left < 8000);
-          document.getElementById('scene').style.setProperty('--ds-urgency', Math.max(0, (8000 - left) / 8000).toFixed(3));
-          if (left < 5000 && Math.ceil(left / 1000) !== Math.ceil((left + 100) / 1000)) blip(330, .05);
-          if (left <= 0) finish('', 0);
-        }, 100);
-      });
-    }
-
-    $('#beginBtn').onclick = async () => {
-      const btn = $('#beginBtn');
-      btn.disabled = true; btn.textContent = 'PREPARING DIVE…';
+      }
+    </script>
+    <script type="module">
       try {
-        await questionsReady;
-        if (USE_FALLBACK) await window.embedderReady;
+        const {pipeline} = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
+        const embedder = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {dtype: 'q8'});
+
+        window.getVector = async text => {
+          const out = await embedder(text.toLowerCase().trim(), {pooling: 'mean', normalize: true});
+          return out.data;
+        };
+        window.__embedder.res();
       } catch (err) {
-        console.error(err);
-        btn.disabled = false; btn.textContent = '▼ BEGIN DESCENT ▼';
-        alert('Could not load the game data. Check your connection and reload.');
-        return;
+        console.error('Embedding model failed to load:', err);
+        window.__embedder.rej(err);
       }
-      $('#intro').style.display = 'none';
-      root.dataset.phase = 'dive';
-      $('#panel').hidden = false;
-      blip(220, .2);
-      const log = [];
-      for (let i = 0; i < ROUNDS; i++) {
-        setProgress(i);
-        $('#timerBar').style.width = '100%';
-        const { ans, r } = await ask(i);
-        const pts = r <= 0 ? 0 : PTS[r];
-        log.push({ q: QUESTIONS[i], a: ans || '(no answer)', r, pts });
-        resultDiv.innerHTML = r <= 0 ? 'time’s up! <b>+0</b>' : `${LABELS[r]} <b>+${pts}</b>`;
-        blip(r <= 0 ? 140 : 300 + r * 90, .25);
-        setDepth(score + pts);
-        dots[i].className = 'done on' + (r >= 4 ? ' rare' : '');
-        await sleep(2600);
-      }
-      const final = { score, depth, log };
-      $('#panel').hidden = true;
-      showEnd(final);
-    };
+    </script>
 
-    function shareText(f) {
-      const grid = f.log.map(l => l.r <= 0 ? '⬛' : ['🟦', '🟦', '🟩', '🟨', '🟧', '🟥', '🟪'][l.r]).join('');
-      return `Krillion · the daily dive ${today}\n${grid}\n${f.score} pts · ${f.depth.toLocaleString()}m\nhttps://krillion.io`;
-    }
-    function showEnd(f, replay) {
-      $('#end').hidden = false;
-      countEl.textContent = 'DIVE COMPLETE';
-      if (replay) { world.style.transition = 'none'; world.style.transform = `translate3d(0, ${START_Y - f.depth * PX_PER_M}px, 0)`; depthEl.textContent = f.depth.toLocaleString() + 'm'; scoreEl.textContent = f.score.toLocaleString(); }
-      $('#endDepth').textContent = f.depth.toLocaleString() + 'm';
-      $('#endZone').textContent = zone(f.depth);
-      $('#endScore').textContent = `${f.score} / ${ROUNDS * 100} points`;
-      $('#endList').innerHTML = '';
-      f.log.forEach((l, idx) => {
-        const li = document.createElement('li');
-        li.innerHTML = `<span></span><em>+${l.pts}</em>`;
-        li.firstChild.textContent = `Question ${idx + 1}: ${l.a}`;
-        $('#endList').append(li);
-      });
-      $('#shareBtn').onclick = async e => {
-        try { await navigator.clipboard.writeText(shareText(f)); e.target.textContent = 'COPIED'; } catch { prompt('Copy your result:', shareText(f)); }
-      };
-    }
-  </script>
-  <script type="module">
-    try {
-      const { pipeline } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
-      const embedder = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', { dtype: 'q8' });
-
-      window.getVector = async text => {
-        const out = await embedder(text.toLowerCase().trim(), { pooling: 'mean', normalize: true });
-        return out.data;
-      };
-      window.__embedder.res();
-    } catch (err) {
-      console.error('Embedding model failed to load:', err);
-      window.__embedder.rej(err);
-    }
-  </script>
-
-  </script>
+    </script>
 </body>
+
 </html>
