@@ -263,6 +263,7 @@
 </head>
 
 <body>
+  <audio id="bgaud" src="./aud/lby.mp3" loop></audio>
   <button type="button" class="SiteMenu-module__22gvxa__trigger" data-diving="false" aria-label="Open menu"
     aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="currentColor"
       shape-rendering="crispEdges" aria-hidden="true">
@@ -713,6 +714,8 @@ OUTPUT FORMAT (strict)
       }
 
       $('#beginBtn').onclick = async () => {
+        const lbyaud = document.getElementByI("lbyaud");
+        lbyaud.pause();
         const btn = $('#beginBtn');
         btn.disabled = true; btn.textContent = 'PREPARING DIVE…';
         try {
