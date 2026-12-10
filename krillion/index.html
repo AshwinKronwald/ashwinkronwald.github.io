@@ -263,7 +263,7 @@
 </head>
 
 <body>
-  <audio id="bgaud" src="./aud/lby.mp3" loop></audio>
+  <audio id="bgaud" src="./aud/lby.mp3" type="audio/mpeg" loop>Your browswer doesn't support audio.</audio>
   <button type="button" class="SiteMenu-module__22gvxa__trigger" data-diving="false" aria-label="Open menu"
     aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="currentColor"
       shape-rendering="crispEdges" aria-hidden="true">
@@ -404,6 +404,7 @@
       window.embedderReady = new Promise((res, rej) => {window.__embedder = {res, rej};});
       window.embedderReady.catch(() => { });
 
+      document.getElementById('bgaud').play();
       const $ = s => document.querySelector(s);
       const world = $('#world'), depthEl = $('.ds-depth-num'), scoreEl = $('.ds-score-num'), countEl = $('.ds-prompt-count');
       const dots = [...document.querySelectorAll('.ds-dots i')];
@@ -714,8 +715,7 @@ OUTPUT FORMAT (strict)
       }
 
       $('#beginBtn').onclick = async () => {
-        const lbyaud = document.getElementByI("lbyaud");
-        lbyaud.pause();
+        document.getElementById('bgaud').pause();
         const btn = $('#beginBtn');
         btn.disabled = true; btn.textContent = 'PREPARING DIVE…';
         try {
